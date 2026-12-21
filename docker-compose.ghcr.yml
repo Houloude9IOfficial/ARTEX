@@ -148,7 +148,15 @@ services:
     restart: unless-stopped
 
   artex-runner:
-    image: ghcr.io/baarai/artex-runner:${ARTEX_IMAGE_TAG:-0.7.1}
+    image: artex-runner:arm64
+    platform: linux/arm64
+    pull_policy: build
+    build:
+      context: .
+      dockerfile: Dockerfile.runner
+      args:
+        TARGETOS: linux
+        TARGETARCH: arm64
     # The runner dials the engine socket (it is the one service that holds it)
     # and chowns each task's workspace and audit directories to the worker
     # (sandbox/docker.go), so it keeps CHOWN only, as the Helm runner does,
